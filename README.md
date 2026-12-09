@@ -50,6 +50,22 @@ nuclei -u https://site.tld -t templates -etags intrusive \
 make scan TARGET=https://site.tld
 ```
 
+### Если нужен только приоритет
+
+```bash
+# 10 самых опасных проверок: только critical, без intrusive
+make scan-urgent TARGET=https://site.tld
+
+# critical + high: 21 проверка, без intrusive
+make scan-critical TARGET=https://site.tld
+```
+
+В `scan-urgent` входят: установщик, restore, PHP command line, `.settings.php`/
+`dbconn.php`, бэкап-архивы, eSolutions/KDA cron, Aspro IOC/landing RCE,
+CVE-2023-1719. В `scan-critical` дополнительно: IDOR почтовых настроек,
+Aspro endpoint'ы и патчер, env/git/phpinfo/updater.log/листинги, патчер Sotbit,
+`bitrix24-installer`.
+
 Для сканирования нужен только [Nuclei](https://github.com/projectdiscovery/nuclei)
 v3.x. Python-зависимости нужны только для обновления и тестов:
 
@@ -80,6 +96,7 @@ docs/
   updating.md        # как обновлять репозиторий
   authenticated.md   # проверки, требующие авторизации
   templates.md       # полный список шаблонов (генерируется)
+profiles/            # bitrix-critical.yml, bitrix-critical-only.yml
 tests/               # mock-сервер и smoke-тесты матчеров
 ```
 

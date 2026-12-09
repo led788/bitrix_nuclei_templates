@@ -1,0 +1,13 @@
+# Only critical-severity safe checks for a Bitrix site.
+#
+# Usage:
+#   nuclei -profile profiles/bitrix-critical-only.yml -u https://site.tld
+#   make scan-urgent TARGET=https://site.tld
+severity:
+  - critical
+
+tags:
+  - bitrix
+
+exclude-tags:
+  - intrusive

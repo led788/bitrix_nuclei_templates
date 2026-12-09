@@ -1,0 +1,17 @@
+# Priority scan for a Bitrix site: critical and high findings only.
+#
+# Usage:
+#   nuclei -profile profiles/bitrix-critical.yml -u https://site.tld
+#   make scan-critical TARGET=https://site.tld
+#
+# Intrusive exploit templates are excluded by tag. They live in
+# templates/intrusive and require explicit authorization.
+severity:
+  - critical
+  - high
+
+tags:
+  - bitrix
+
+exclude-tags:
+  - intrusive
