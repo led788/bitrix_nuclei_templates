@@ -1,0 +1,61 @@
+id: bitrix-php-command-line-exposure
+
+info:
+  name: 1C-Bitrix - PHP Command Line Exposure
+  author: bitrix-nuclei-templates
+  severity: critical
+  description: |
+    The Bitrix PHP command line tool /bitrix/admin/php_command_line.php is
+    accessible without an authenticated administrative session. The tool allows
+    executing arbitrary PHP code on the server.
+  impact: |
+    Unauthenticated remote code execution with the privileges of the web server
+    user.
+  remediation: |
+    Immediately restrict /bitrix/admin/ and /bitrix/modules/main/admin/ by IP
+    address or VPN, verify that no unauthorized code was executed, and update
+    Bitrix to the current version.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=3055
+    - https://www.cyberok.ru/docs/CyberOK-bitrix_web_1.1.pdf
+  classification:
+    cwe-id: CWE-94
+  metadata:
+    max-request: 2
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"php_command_line.php"
+  tags: bitrix,exposure,rce,admin,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/admin/php_command_line.php"
+      - "{{BaseURL}}/bitrix/modules/main/admin/php_command_line.php"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "php_cmd_input"
+          - "php_cmd_button"
+          - "PHP-строка"
+          - "Командная PHP-строка"
+          - "name=\"query\""
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "USER_LOGIN"
+          - "AUTH_FORM"
+        condition: or
+        negative: true

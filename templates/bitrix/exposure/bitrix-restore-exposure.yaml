@@ -1,0 +1,66 @@
+id: bitrix-restore-exposure
+
+info:
+  name: 1C-Bitrix - restore.php Backup Restore Exposure
+  author: bitrix-nuclei-templates
+  severity: critical
+  description: |
+    The Bitrix backup restore script restore.php is publicly accessible. It can
+    download, unpack and apply a backup archive and is frequently left in the
+    web root after site migration.
+  impact: |
+    An attacker may restore a crafted archive, overwrite the site, create a new
+    administrative account and execute arbitrary code.
+  remediation: |
+    Remove restore.php from all web-accessible directories, restrict access to
+    /bitrix/backup/, /bitrix/tmp/ and /upload/tmp/, and verify that no attacker
+    controlled archives remain.
+  reference:
+    - https://github.com/ErSilh0x/bitrixprobe
+    - https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=2795
+  classification:
+    cwe-id: CWE-552
+  metadata:
+    max-request: 5
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"restore.php?lang=en"
+  tags: bitrix,exposure,backup,restore,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/restore.php?lang=en"
+      - "{{BaseURL}}/bitrix/restore.php?lang=en"
+      - "{{BaseURL}}/bitrix/tmp/restore.php?lang=en"
+      - "{{BaseURL}}/upload/restore.php?lang=en"
+      - "{{BaseURL}}/bitrix/backup/restore.php?lang=en"
+
+    redirects: true
+    max-redirects: 2
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "Archive Creation"
+          - "Database restore"
+          - "Upload from local disk"
+          - "restore.php?Step=1"
+          - "Восстановить"
+          - "Download from remote server"
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "USER_LOGIN"
+          - "AUTH_FORM"
+        condition: or
+        negative: true

@@ -1,0 +1,72 @@
+id: bitrix-aspro-unserialize-endpoints
+
+info:
+  name: Aspro Bitrix Solution - Unserialize Endpoint Exposure
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    Aspro solutions before the 2023 security updates contain AJAX basket and
+    catalog scripts that call unserialize() on user-controlled request data
+    without the allowed_classes restriction (BDU:2025-02725). The check sends a
+    harmless empty serialized array and detects a live Aspro basket endpoint.
+    It does not exploit the vulnerability and does not modify the site.
+  impact: |
+    An outdated Aspro solution can allow unauthenticated PHP object injection
+    and remote code execution. Mass exploitation of these endpoints was observed
+    in 2024-2025.
+  remediation: |
+    Update the Aspro solution to the current version. If an update is not
+    possible, add ['allowed_classes' => false] to every unserialize() call in
+    /ajax/, /include/, /form/ and /bitrix/components/aspro/, or use the official
+    Aspro fixit.php patcher and remove it afterwards.
+  reference:
+    - https://aspro.ru/kb/article/446/
+    - https://aspro.ru/kb/article/459/
+    - https://aspro.ru/news/vzlomy-saytov-aspro/
+    - https://bdu.fstec.ru/vul/2025-02725
+    - https://pentestnotes.ru/notes/bitrix_pentest_full/
+  classification:
+    cwe-id: CWE-502
+  metadata:
+    max-request: 8
+    vendor: aspro
+    product: aspro
+    shodan-query: html:"/bitrix/templates/aspro_"
+    fofa-query: body="/bitrix/templates/aspro_"
+  tags: bitrix,aspro,unserialize,deserialization,exposure,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/ajax/reload_basket_fly.php?PARAMS=%5B%5D"
+      - "{{BaseURL}}/ajax/show_basket_fly.php?PARAMS=%5B%5D"
+      - "{{BaseURL}}/ajax/show_basket_popup.php?PARAMS=%5B%5D"
+      - "{{BaseURL}}/include/mainpage/comp_catalog_ajax.php?GLOBAL_FILTER=%5B%5D"
+      - "{{BaseURL}}/bitrix/wizards/aspro/max/site/public/ru/ajax/reload_basket_fly.php?PARAMS=%5B%5D"
+      - "{{BaseURL}}/bitrix/wizards/aspro/max/site/public/ru/ajax/show_basket_fly.php?PARAMS=%5B%5D"
+      - "{{BaseURL}}/bitrix/wizards/aspro/max/site/public/ru/ajax/show_basket_popup.php?PARAMS=%5B%5D"
+      - "{{BaseURL}}/bitrix/wizards/aspro/max/site/public/ru/include/mainpage/comp_catalog_ajax.php?GLOBAL_FILTER=%5B%5D"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: dsl
+        dsl:
+          - 'contains(tolower(body), "basket")'
+          - 'contains(tolower(body), "total_price") || contains(tolower(body), "basket_preload") || contains(tolower(body), "basket_normal")'
+        condition: and
+
+      - type: word
+        part: body
+        words:
+          - "<!DOCTYPE"
+          - "<!doctype"
+          - "<html"
+        condition: or
+        negative: true

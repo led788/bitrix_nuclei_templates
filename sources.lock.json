@@ -1,0 +1,245 @@
+{
+  "updated": "2026-12-09T10:38:58+00:00",
+  "sources": {
+    "projectdiscovery": {
+      "repo": "https://github.com/projectdiscovery/nuclei-templates.git",
+      "ref": "main",
+      "commit": "a1af70fe18ca58541af538f13f74566a2c6b9958",
+      "license": "MIT",
+      "files": {
+        "http/cves/2008/CVE-2008-2052.yaml": {
+          "id": "CVE-2008-2052",
+          "sha256": "073555bfaf8ad663d838d5cc1a73f72a416635887b226215a85d5cfe1d92304a"
+        },
+        "http/cves/2020/CVE-2020-13483.yaml": {
+          "id": "CVE-2020-13483",
+          "sha256": "d1003b3f4792b3ba46e81f0e66f9f9289cb0107ee5bd55636a12a34affc02e19"
+        },
+        "http/cves/2022/CVE-2022-27228.yaml": {
+          "id": "CVE-2022-27228",
+          "sha256": "ed53561a68b7876a3181d4e8085c94a67e58ffda6d4d1c7bbf18e1f9f6b67060"
+        },
+        "http/cves/2023/CVE-2023-1719.yaml": {
+          "id": "CVE-2023-1719",
+          "sha256": "717051aed933ea65566dfb345568c123e0ceb9e3e4510e9289103360d4c71dcc"
+        },
+        "http/exposed-panels/bitrix-panel.yaml": {
+          "id": "bitrix-login",
+          "sha256": "bb9e05639c73ae401216fa1f9df7ff9ab4eb4c012d50b8103a05cdc74da4aaed"
+        },
+        "http/exposures/logs/bitrix-log-file-disclosure.yaml": {
+          "id": "bitrix-log-file-disclosure",
+          "sha256": "3498cea515d14503bed238cfcf8082da7263e673dccefd0bb0cec98e6859f209"
+        },
+        "http/misconfiguration/bitrix-fpd.yaml": {
+          "id": "bitrix-fpd",
+          "sha256": "14b4959410961a8271ab41ff91611a0ddaf9ee4f20a06a8f796bb2efe227b6bb"
+        },
+        "http/misconfiguration/installer/bitrix24-installer.yaml": {
+          "id": "bitrix24-installer",
+          "sha256": "2854b58abf82f414a5807abed0bb436a66e00fa9e8f6e633485a6b2081063022"
+        },
+        "http/technologies/bitrix-detect.yaml": {
+          "id": "bitrix-detect",
+          "sha256": "e904cba105feed33e9e4afe2591591a07071abe408b63bc976c159e9bf36b851"
+        }
+      }
+    },
+    "cleverg0d": {
+      "repo": "https://github.com/cleverg0d/bitrix-nuclei-templates.git",
+      "ref": "main",
+      "commit": "685766b49fb95cf9c20aa44ecfd6cf32efc61450",
+      "license": "MIT",
+      "files": {
+        "CSRF-2025-06581-bitrix-sessid-bypass.yaml": {
+          "id": "bitrix-2025-06581-sessid",
+          "sha256": "998d5b21a827483e544e8f767dcd85bc103e127edbc0ef8ae2af19036afecff0"
+        },
+        "CSRF-bitrix-csrf-vulnerabilities.yaml": {
+          "id": "bitrix-csrf-vulnerabilities",
+          "sha256": "aa232d9ccd2ba000cee5976620910d58d8ed6387da3530dd34045531178ef145"
+        },
+        "DESER-bitrix-deserialization.yaml": {
+          "id": "bitrix-deserialization",
+          "sha256": "73ae11f75d46bf59f3745b751abf02972b40892b80b59f9c41c3b68173dd828c"
+        },
+        "INFO-2025-06612-bitrix-composite-data.yaml": {
+          "id": "bitrix-2025-06612-composite-data",
+          "sha256": "bb92509d0e367b6efae3025f8f5e29187c947d8de9e97d359e456059e587629d"
+        },
+        "INFO-2025-06614-bitrix-show-include-exec-time.yaml": {
+          "id": "bitrix-2025-06614-show-include-time",
+          "sha256": "f84433564290667f065ee5045c787fe8d2e8a4f44518718b8a026da748f94c00"
+        },
+        "INFO-bitrix-common-checks.yaml": {
+          "id": "bitrix-common-checks",
+          "sha256": "90773a7c53a03e2376865a99e89c7f466860f0ebf662c6b7113c9f6c3f3a24ba"
+        },
+        "INFO-bitrix-composite-data.yaml": {
+          "id": "bitrix-composite-data-v2",
+          "sha256": "54e10732607d48bd38b47d0c16364cfc857e689bb54adfe245e96922bca0c34b"
+        },
+        "INFO-bitrix-extras-checks.yaml": {
+          "id": "bitrix-extras-checks",
+          "sha256": "377addd012df75333bf311e7f37734c6c6afc5da1cbcc9cbc22c4b6e50035f08"
+        },
+        "INFO-bitrix-info-disclosure-fixed.yaml": {
+          "id": "bitrix-info-disclosure-fixed",
+          "sha256": "506d0cc369f94d64fb520114dd87134dbe635bcd9766e9696e6c56aacac0a6e7"
+        },
+        "INFO-bitrix-info-disclosure-precise.yaml": {
+          "id": "bitrix-info-disclosure-precise",
+          "sha256": "e5b7293dae327d9b7c321464ab785a5d1091245705004c4214376c1d63e7ce09"
+        },
+        "INFO-bitrix-info-disclosure-simple.yaml": {
+          "id": "bitrix-info-disclosure-simple",
+          "sha256": "e199c5e90615c31350481ad08dd0766b459660c72a19b2282639e232c4ebe610"
+        },
+        "INFO-bitrix-info-disclosure.yaml": {
+          "id": "bitrix-info-disclosure",
+          "sha256": "2c9be72e4bffb78cffa9109caee929944670a50f49e86a437b8f17868568630a"
+        },
+        "INFO-bitrix-initphp-access.yaml": {
+          "id": "bitrix-initphp-access",
+          "sha256": "1540902011b3f751805818dd585f9694d5ec5869cf6d16fcfc33021353550f16"
+        },
+        "INFO-bitrix-logs-precise.yaml": {
+          "id": "bitrix-logs-precise",
+          "sha256": "d89c2995fa7eeed575e235cc1cb4b539bf0841e596899979053841498c3f1fd9"
+        },
+        "INFO-bitrix-misc-paths.yaml": {
+          "id": "bitrix-misc-paths",
+          "sha256": "8906571e37dcf9df816fe29a283f073e4c0b13331c1858fff93ba4cdce0c48af"
+        },
+        "INFO-bitrix-sessid-get.yaml": {
+          "id": "bitrix-sessid-get",
+          "sha256": "277aeedb979d78de3e5b9bafbc0c78123dadbabcfa7afb8b0fd392345a57f711"
+        },
+        "INFO-bitrix-updater-log-disclosure.yaml": {
+          "id": "bitrix-updater-log-disclosure",
+          "sha256": "5d23db02d39315f0d88a4c2d2729f5baec3312036dd0ae1f3c2c637aa81519d4"
+        },
+        "LFI-bitrix-path-traversal.yaml": {
+          "id": "bitrix-path-traversal",
+          "sha256": "2f1b51d4129cfb858ae25a80dd0fc4d2edfd7fea222fcc0eac79d61efabf601f"
+        },
+        "MULTI-bitrix-ultimate-checks.yaml": {
+          "id": "bitrix-ultimate-checks",
+          "sha256": "f52b0a571e5dcfd80075741194a62834cd5bae2cfaf47d99ba29fa5da67368a1"
+        },
+        "MULTI-bitrix-vulns-core.yaml": {
+          "id": "bitrix-vulns-core",
+          "sha256": "db977c928a1a0d318b2bbf147f6bc90124fd503c6237a0974b38ce248cf17b08"
+        },
+        "RCE-bitrix-rce-vulnerabilities.yaml": {
+          "id": "bitrix-rce-vulnerabilities",
+          "sha256": "5cc50e10a255a0c5a6d305838272bf1a9344c03d2377a82e1eebd0f95a1e36ce"
+        },
+        "REDIRECT-bitrix-open-redirect.yaml": {
+          "id": "bitrix-open-redirect",
+          "sha256": "d349583d2b5295293a15d9bd1bb9f17d1fbdc65710a8a716a076b56b8228458c"
+        },
+        "SQLI-bitrix-sql-injection.yaml": {
+          "id": "bitrix-sql-injection",
+          "sha256": "c63903a915782ebdb6465a0350acfb2e3ec0568a8287b5138c249c8130c12db9"
+        },
+        "SSRF-bitrix-html-editor-ssrf.yaml": {
+          "id": "bitrix-html-editor-ssrf",
+          "sha256": "256c3cd1936d3210ba8438391a981cc86b17e9a7cda249d9fb74e8465a48056e"
+        },
+        "SSRF-bitrix-ssrf-advanced.yaml": {
+          "id": "bitrix-ssrf-advanced",
+          "sha256": "3e0ea06a32e3daae976bf1733ad130694161d1c41d58083ba72baea28d192097"
+        },
+        "SSRF-bitrix-urlpreview-ssrf.yaml": {
+          "id": "bitrix-urlpreview-ssrf",
+          "sha256": "fcc37975d8a9b4ba6a7499cad2577e118d0c49dde85014c6b095668da86db2b2"
+        },
+        "UPLOAD-2025-06613-bitrix-html-editor-action.yaml": {
+          "id": "bitrix-2025-06613-html-editor-action",
+          "sha256": "91e93216b5f72a2341863b13186dfe91c6ef5f5829d68ac6674601debb900a7b"
+        },
+        "UPLOAD-bitrix-cve-2022-27228.yaml": {
+          "id": "bitrix-cve-2022-27228-upload",
+          "sha256": "8bf926061e9dc0d95adc338c9c32d12c8ecccf4b099441fcd43288dc47152a02"
+        },
+        "UPLOAD-bitrix-html-editor-upload-check.yaml": {
+          "id": "bitrix-html-editor-upload-check",
+          "sha256": "7e1077d9b15d6ff29c26d125d1232ddd8f8e1da4232922de00bd436c46cfd22b"
+        },
+        "UPLOAD-bitrix-upload-vulnerabilities.yaml": {
+          "id": "bitrix-upload-vulnerabilities",
+          "sha256": "177042fceeb473613d4dfd75d64aa82a87cea92dd1cc0a5a6ed3882a355ae36f"
+        },
+        "UPLOAD-bitrix-vm-restore-upload.yaml": {
+          "id": "bitrix-vm-restore-upload",
+          "sha256": "6256ef8f939620e534207c010fb2f163218e9ec47850719c092eca397f962450"
+        },
+        "UPLOAD-bitrix-webdav-upload.yaml": {
+          "id": "bitrix-webdav-upload",
+          "sha256": "d989d61fdda97fb6913e7cff9543b8028de6634b5158a8b0b769e20ca95afe44"
+        },
+        "XSS-bitrix-map-google-xss.yaml": {
+          "id": "bitrix-map-google-xss",
+          "sha256": "9ccfd34d928cb9dc38fc788a47fbc0f7b5fd0a3a7027af94a48e9eaefd379818"
+        },
+        "XXE-bitrix-xxe-vulnerabilities.yaml": {
+          "id": "bitrix-xxe-vulnerabilities",
+          "sha256": "0b14a3d26b109235dbab9348d4bac2d02fba41feeb81b9a9618016ad6c571e75"
+        }
+      }
+    },
+    "emadshanab": {
+      "repo": "https://github.com/emadshanab/nuclei-bitrix-templates.git",
+      "ref": "main",
+      "commit": "8979464d65dc53c9e490172471b0e0795e9253b5",
+      "license": "unknown",
+      "files": {
+        "CVE-2023-1719.yaml": {
+          "id": "CVE-2023-1719",
+          "sha256": "9c13ed625dd9b14c9d27e4ec00777581ccd089759ad419cd5e2e8ef17575536a"
+        },
+        "bak.yaml": {
+          "id": "bitrix_bak_check",
+          "sha256": "e6493c80e09917aa6117f15e6a00b228878f3befd517683979bbcae8dbdc3f80"
+        },
+        "bitrix-landing-rce.yaml": {
+          "id": "bitrix-landing-rce",
+          "sha256": "1d93f30cbd7bc506b13b10b174193d6ea068f9719ffe3a38da44015edf4e764d"
+        },
+        "bitrix-open-redirect-6.yaml": {
+          "id": "bitrix-open-redirect6",
+          "sha256": "97f5481ac3d83c171ff71a65efd6ffa08ba6ea5185445dc348bf808bdd69933a"
+        },
+        "bitrix-panel.yaml": {
+          "id": "bitrix-login",
+          "sha256": "10451e9dfd6bff10af313235f83dde8b25949110fb1244dad469a330ac7946cd"
+        },
+        "bitrix24-installer.yaml": {
+          "id": "bitrix24-installer",
+          "sha256": "c89247c48469f74eea9d8a6c9c74079332218f0d08cc95405912c685f99ac0c4"
+        },
+        "bitrix_content_spoofing_ajax.yaml": {
+          "id": "bitrix_content_spoofing_ajax",
+          "sha256": "6dfa2b79b69cce6ed7f92d96e98be108db38e95e195540bc42c4e3c1b18f83f0"
+        },
+        "bitrix_content_spoofing_imagepg.yaml": {
+          "id": "bitrix_content_spoofing_imagepg",
+          "sha256": "1d7b2980920250a58e0d1df4327263169529526078f6b4c06394fb2a74c7dc32"
+        },
+        "bitrix_recalc_xss_galleries.yaml": {
+          "id": "bitrix_recalc_xss_galleries",
+          "sha256": "c1b94b7196696d6397705cda341fb38acdf381bb817c6df5de5faf56bee70430"
+        },
+        "bitrix_sessid_phpssid.yaml": {
+          "id": "bitrix_sessid_and_phpssid",
+          "sha256": "0c0b097161379ba6bb5b1f9b0a151488ca3aa50c77d69ba8978145bdd629a9b4"
+        },
+        "env.yaml": {
+          "id": "Bitrix_check_env_file",
+          "sha256": "01a24558373e729cb36536aff2a02957442f2c54ae2a51f6cc369c6f55c3cbcf"
+        }
+      }
+    }
+  }
+}

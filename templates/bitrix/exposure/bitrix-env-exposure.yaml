@@ -1,0 +1,62 @@
+id: bitrix-env-exposure
+
+info:
+  name: 1C-Bitrix - Environment File Exposure
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    A .env file with Bitrix or database variables is publicly accessible. It may
+    contain database credentials, application keys and integration secrets.
+  impact: |
+    Disclosure of database and integration credentials can lead to data theft
+    and access to connected services.
+  remediation: |
+    Deny access to .env and its backups, remove the file from the web root if it
+    is not required, and rotate all exposed secrets.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=2795
+  classification:
+    cwe-id: CWE-538
+  metadata:
+    max-request: 4
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"BITRIX_"
+  tags: bitrix,exposure,env,credentials,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.env"
+      - "{{BaseURL}}/.env.bak"
+      - "{{BaseURL}}/.env.local"
+      - "{{BaseURL}}/.env.production"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "BITRIX_"
+          - "DB_HOST"
+          - "DB_DATABASE"
+          - "DB_PASSWORD"
+          - "APP_KEY"
+          - "APP_ENV"
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "<!DOCTYPE"
+          - "<!doctype"
+          - "<html"
+        condition: or
+        negative: true

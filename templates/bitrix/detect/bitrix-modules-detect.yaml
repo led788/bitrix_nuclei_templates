@@ -1,0 +1,104 @@
+id: bitrix-modules-detect
+
+info:
+  name: 1C-Bitrix - Core Module Detection
+  author: bitrix-nuclei-templates
+  severity: info
+  description: |
+    Detects installed Bitrix modules that are relevant to recent advisories:
+    landing, translate, vote, mail and sale. Detection uses stable public module
+    assets and does not require authentication.
+  reference:
+    - https://www.1c-bitrix.ru/vul/
+    - https://github.com/ErSilh0x/bitrixprobe
+  metadata:
+    max-request: 5
+    vendor: bitrix
+    product: bitrix
+  tags: bitrix,tech,modules,detect
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/components/bitrix/landing.sites/templates/.default/style.css"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: content_type
+        words:
+          - "text/css"
+      - type: dsl
+        name: landing
+        dsl:
+          - 'len(body) > 100'
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/images/translate/translate.gif"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: content_type
+        words:
+          - "image/"
+      - type: dsl
+        name: translate
+        dsl:
+          - 'len(body) > 0'
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/images/vote/vote.gif"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: content_type
+        words:
+          - "image/"
+      - type: dsl
+        name: vote
+        dsl:
+          - 'len(body) > 0'
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/images/mail/mail.gif"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: content_type
+        words:
+          - "image/"
+      - type: dsl
+        name: mail
+        dsl:
+          - 'len(body) > 0'
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/images/sale/sale.gif"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: content_type
+        words:
+          - "image/"
+      - type: dsl
+        name: sale
+        dsl:
+          - 'len(body) > 0'

@@ -1,0 +1,74 @@
+id: bitrix-esol-kda-cron-endpoint-exposure
+
+info:
+  name: Bitrix eSolutions / KDA / Mayak - Cron Settings Endpoint Exposure
+  author: bitrix-nuclei-templates
+  severity: critical
+  description: |
+    Detects publicly accessible admin/cron scripts of the eSolutions, KDA
+    (Mayak) import-export modules (BDU:2025-03006). These scripts accept a path
+    parameter and were used for unauthenticated arbitrary file write and remote
+    code execution. The check only requests the page; it does not send a path
+    parameter and does not modify files.
+  impact: |
+    A reachable unpatched script can lead to arbitrary file write, web shell
+    upload and full server compromise. The modules are installed on thousands of
+    Bitrix sites.
+  remediation: |
+    Update kda.importexcel, kda.exportexcel, esol.importxml,
+    esol.importexportexcel, esol.massedit and esol.allimportexport to current
+    versions. If an update is not possible, add the vendor path guard to the
+    beginning of every affected file and block direct access to
+    /bitrix/modules/*/admin/ at the web server level.
+  reference:
+    - https://bdu.fstec.ru/vul/2025-03006
+    - https://esolutions.su/bezopastnost-saytov/dorabotki-bezopasnosti-moduley-importa/
+    - https://mayakit.ru/about/news/bezopacnost-sajtov
+    - https://pentestnotes.ru/notes/bitrix_excel_rce/
+  classification:
+    cwe-id: CWE-22
+    cvss-score: 8.8
+  metadata:
+    max-request: 12
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"/bitrix/modules/esol."
+    fofa-query: body="/bitrix/modules/kda."
+  tags: bitrix,esol,kda,mayak,rce,exposure,cron,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/modules/kda.importexcel/admin/iblock_import_excel_cron_settings.php"
+      - "{{BaseURL}}/bitrix/modules/kda.exportexcel/admin/iblock_export_excel_cron_settings.php"
+      - "{{BaseURL}}/bitrix/modules/esol.importexportexcel/admin/iblock_import_excel_cron_settings.php"
+      - "{{BaseURL}}/bitrix/modules/esol.importexportexcel/admin/iblock_export_excel_cron_settings.php"
+      - "{{BaseURL}}/bitrix/modules/esol.importxml/admin/import_xml_cron_settings.php"
+      - "{{BaseURL}}/bitrix/modules/esol.massedit/admin/profile.php"
+      - "{{BaseURL}}/bitrix/modules/esol.allimportexport/admin/cron_settings.php"
+      - "{{BaseURL}}/bitrix/admin/kda_import_excel_cron_settings.php"
+      - "{{BaseURL}}/bitrix/admin/kda_export_excel_cron_settings.php"
+      - "{{BaseURL}}/bitrix/admin/esol_import_xml_cron_settings.php"
+      - "{{BaseURL}}/bitrix/admin/esol_export_xml_cron_settings.php"
+      - "{{BaseURL}}/bitrix/admin/esol_allimportexport_cron_settings.php"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: dsl
+        condition: and
+        dsl:
+          - 'len(body) > 200'
+          - 'contains(tolower(body), "cron")'
+          - 'contains(tolower(body), "import") || contains(tolower(body), "export") || contains(tolower(body), "profile") || contains(tolower(body), "settings")'
+          - '!contains(tolower(body), "access denied")'
+          - '!contains(tolower(body), "авторизация")'
+          - '!contains(tolower(body), "user_login")'
+          - '!contains(tolower(body), "not found")'
+          - '!contains(tolower(body), "не найдено")'

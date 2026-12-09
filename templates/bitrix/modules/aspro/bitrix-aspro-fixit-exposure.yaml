@@ -1,0 +1,64 @@
+id: bitrix-aspro-fixit-exposure
+
+info:
+  name: Aspro fixit.php Security Patcher - Exposure
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    The Aspro security patcher fixit.php is publicly accessible. The script is
+    intended to be uploaded to the site root, run once and removed. If it stays
+    in the web root, any visitor can start a file scan and modify or delete
+    files in the Bitrix installation.
+  impact: |
+    An attacker can use the patcher to modify application files, create backups
+    and cause denial of service. It also confirms that the site runs an
+    unmaintained Aspro solution.
+  remediation: |
+    Remove fixit.php from the web root and check that no backup archives created
+    by the patcher (upload/aspro_fixit) remain publicly accessible.
+  reference:
+    - https://aspro.ru/kb/article/777/
+    - https://aspro.ru/news/vzlomy-saytov-aspro/
+  classification:
+    cwe-id: CWE-749
+  metadata:
+    max-request: 1
+    vendor: aspro
+    product: aspro
+    shodan-query: html:"fixit.php"
+    fofa-query: body="Обновление безопасности"
+  tags: bitrix,aspro,exposure,patcher,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/fixit.php"
+
+    redirects: false
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "Обновление безопасности"
+          - "Проверено файлов"
+        condition: and
+
+      - type: word
+        part: body
+        words:
+          - "aspro_fixit"
+          - "Потенциально небезопасных файлов"
+        condition: or
+
+    extractors:
+      - type: regex
+        part: body
+        name: patcher_version
+        regex:
+          - '(?i)fixit[^0-9]{0,20}([0-9]+\.[0-9]+\.[0-9]+)'

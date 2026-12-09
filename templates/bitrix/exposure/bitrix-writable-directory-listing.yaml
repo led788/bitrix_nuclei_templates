@@ -1,0 +1,65 @@
+id: bitrix-writable-directory-listing
+
+info:
+  name: 1C-Bitrix - Writable Directory Listing
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    Directory listing is enabled for a writable Bitrix directory such as
+    /upload/, /upload/tmp/, /bitrix/tmp/, /bitrix/backup/ or /bitrix/upload/.
+    Listing helps discover uploaded files, backups, temporary archives and
+    potentially executed PHP files.
+  impact: |
+    An attacker can enumerate uploaded files and backups. If PHP execution is
+    allowed in the directory, a web shell can be uploaded and executed.
+  remediation: |
+    Disable directory listing (Options -Indexes / autoindex off), deny PHP
+    execution in upload and temporary directories, and move backups outside the
+    web root.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=2795
+  classification:
+    cwe-id: CWE-548
+  metadata:
+    max-request: 5
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"Index of /upload"
+  tags: bitrix,exposure,listing,upload,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/upload/"
+      - "{{BaseURL}}/upload/tmp/"
+      - "{{BaseURL}}/bitrix/tmp/"
+      - "{{BaseURL}}/bitrix/backup/"
+      - "{{BaseURL}}/bitrix/upload/"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "Index of"
+          - "Directory listing"
+          - "Parent Directory"
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "upload"
+          - "tmp"
+          - "backup"
+          - "BXTEMP"
+          - ".tar.gz"
+          - ".sql"
+        condition: or

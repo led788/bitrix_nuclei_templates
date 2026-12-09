@@ -1,0 +1,56 @@
+id: bitrix-composite-data-exposure
+
+info:
+  name: 1C-Bitrix - Composite Data Exposure
+  author: clevergod, bitrix-nuclei-templates
+  severity: medium
+  description: |
+    The Bitrix composite endpoint /bitrix/tools/composite_data.php returns
+    internal composite cache data (BDU:2025-06612). The exposed data includes
+    cache identifiers and page structure.
+  impact: |
+    Internal cache and page structure disclosure helps an attacker understand
+    the site and prepare cache poisoning or data extraction attacks.
+  remediation: |
+    Update Bitrix to the current version and restrict access to
+    /bitrix/tools/composite_data.php.
+  reference:
+    - https://www.1c-bitrix.ru/vul/
+    - https://bdu.fstec.ru/
+  classification:
+    cwe-id: CWE-200
+  metadata:
+    max-request: 1
+    vendor: bitrix
+    product: bitrix
+  tags: bitrix,composite,exposure,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/tools/composite_data.php"
+
+    redirects: false
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "templateCachedData"
+          - "real_frame"
+          - "composite"
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "<!DOCTYPE"
+          - "<!doctype"
+          - "<html"
+        condition: or
+        negative: true

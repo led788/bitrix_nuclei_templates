@@ -1,0 +1,84 @@
+id: bitrix-thirdparty-detect
+
+info:
+  name: Bitrix Third-Party Module - Detect
+  author: bitrix-nuclei-templates
+  severity: info
+  description: |
+    Detects popular third-party Bitrix modules by public component, module and
+    template paths. Modules covered: Sotbit, eSolutions (esol), KDA/Mayak,
+    Acrit, INTEC, JCode Photo Compare, iSpring and KOMTET.
+  reference:
+    - https://www.1c-bitrix.ru/vul_dev/
+    - https://marketplace.1c-bitrix.ru/
+  metadata:
+    max-request: 1
+    vendor: bitrix
+    product: bitrix
+  tags: bitrix,tech,detect,thirdparty
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+
+    redirects: true
+    max-redirects: 3
+
+    matchers-condition: or
+    matchers:
+      - type: regex
+        name: sotbit
+        part: body
+        regex:
+          - '(?i)/(?:bitrix|local)/(?:components|modules|templates)/sotbit[._/-][a-z0-9_.-]+'
+
+      - type: regex
+        name: esolutions
+        part: body
+        regex:
+          - '(?i)/(?:bitrix|local)/(?:components|modules)/esol[._][a-z0-9_.-]+'
+
+      - type: regex
+        name: kda-mayak
+        part: body
+        regex:
+          - '(?i)/(?:bitrix|local)/(?:components|modules)/kda[._][a-z0-9_.-]+'
+
+      - type: regex
+        name: acrit
+        part: body
+        regex:
+          - '(?i)/(?:bitrix|local)/(?:components|modules)/acrit[._][a-z0-9_.-]+'
+
+      - type: regex
+        name: intec
+        part: body
+        regex:
+          - '(?i)/(?:bitrix|local)/(?:components|modules|templates)/intec[._][a-z0-9_.-]+'
+
+      - type: regex
+        name: jcode-photocompare
+        part: body
+        regex:
+          - '(?i)/(?:bitrix|local)/(?:components|modules)/jcode[._/][a-z0-9_.-]*photocompare'
+
+      - type: regex
+        name: ispring
+        part: body
+        regex:
+          - '(?i)ispring[._]sdosync'
+
+      - type: regex
+        name: komtet
+        part: body
+        regex:
+          - '(?i)/(?:bitrix|local)/(?:components|modules)/komtet[._][a-z0-9_.-]+'
+          - '(?i)komtet_kassa'
+
+    extractors:
+      - type: regex
+        part: body
+        name: thirdparty_module
+        regex:
+          - '(?i)/(?:bitrix|local)/(?:components|modules|templates)/((?:sotbit|esol|kda|acrit|intec|jcode|ispring|komtet)[._/-][a-z0-9_.-]+)'

@@ -1,0 +1,70 @@
+id: bitrix-sotbit-patcher-exposure
+
+info:
+  name: Sotbit Bitrix Security Patcher - Exposure
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    Sotbit published a patch.php security patcher for its modules in March 2025.
+    The patcher scans and modifies files that use unsafe unserialize(). If it is
+    left in the web root after the update, any visitor can run it and modify the
+    site files.
+  impact: |
+    An attacker can use the patcher to alter application files and cause denial
+    of service. It also indicates that Sotbit modules may not have been updated.
+  remediation: |
+    Remove patch.php from the web root, verify that Sotbit modules are updated,
+    and check the file system for unauthorized changes.
+  reference:
+    - https://www.sotbit.ru/info/module/1c-bitrix-security-patch.html
+    - https://www.1c-bitrix.ru/vul_dev/
+  classification:
+    cwe-id: CWE-749
+  metadata:
+    max-request: 2
+    vendor: sotbit
+    product: sotbit
+    shodan-query: html:"sotbit"
+  tags: bitrix,sotbit,exposure,patcher,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/patch.php"
+      - "{{BaseURL}}/sotbit_patch.php"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "sotbit"
+          - "Сотбит"
+          - "SOTBIT"
+        condition: or
+        case-insensitive: true
+
+      - type: word
+        part: body
+        words:
+          - "unserialize"
+          - "Сканировать"
+          - "Исправить выбранные"
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "USER_LOGIN"
+          - "Не найдено"
+          - "Not found"
+          - "Доступ запрещен"
+        condition: or
+        negative: true

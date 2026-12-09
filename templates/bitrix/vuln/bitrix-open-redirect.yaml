@@ -1,0 +1,46 @@
+id: bitrix-open-redirect
+
+info:
+  name: 1C-Bitrix - Open Redirect
+  author: clevergod, bitrix-nuclei-templates
+  severity: medium
+  description: |
+    The Bitrix redirect handler redirects to an arbitrary external host supplied
+    in the goto parameter. This can be used for phishing and for bypassing
+    security filters that trust the site domain.
+  impact: |
+    An attacker can craft a link on the trusted site domain that redirects users
+    to a malicious resource.
+  remediation: |
+    Restrict redirect targets to an allowlist of trusted hosts and review
+    /bitrix/redirect.php and /bitrix/rk.php usage.
+  reference:
+    - https://nvd.nist.gov/vuln/detail/CVE-2008-2052
+    - https://www.1c-bitrix.ru/vul/
+  classification:
+    cwe-id: CWE-601
+  metadata:
+    max-request: 3
+    vendor: bitrix
+    product: bitrix
+  tags: bitrix,redirect,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/redirect.php?event1=&event2=&event3=&goto=https://example.com"
+      - "{{BaseURL}}/bitrix/redirect.php?goto=https://example.com"
+      - "{{BaseURL}}/bitrix/rk.php?goto=https://example.com"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: dsl
+        dsl:
+          - 'status_code == 301 || status_code == 302'
+
+      - type: dsl
+        dsl:
+          - 'contains(tolower(header), "location: https://example.com") || contains(tolower(header), "location: http://example.com") || contains(tolower(header), "location: //example.com")'

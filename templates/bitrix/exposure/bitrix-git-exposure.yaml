@@ -1,0 +1,55 @@
+id: bitrix-git-exposure
+
+info:
+  name: 1C-Bitrix - Git Repository Exposure
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    The .git directory of a Bitrix project is publicly accessible. An attacker
+    can download the repository metadata and reconstruct source code, secrets
+    and deployment history.
+  impact: |
+    Source code and secrets disclosure, including database credentials and API
+    keys that were committed to the repository.
+  remediation: |
+    Deny access to .git at the web server level, remove the directory from the
+    web root, and rotate any secrets found in the repository.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=3515
+  classification:
+    cwe-id: CWE-538
+  metadata:
+    max-request: 2
+    vendor: bitrix
+    product: bitrix
+  tags: bitrix,exposure,git,source-code,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.git/HEAD"
+      - "{{BaseURL}}/.git/config"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: regex
+        part: body
+        regex:
+          - '(?m)^ref:\s+refs/heads/'
+          - '(?m)^\[core\]'
+
+      - type: word
+        part: body
+        words:
+          - "repositoryformatversion"
+          - "filemode"
+          - "logallrefupdates"
+          - "refs/heads/"
+        condition: or

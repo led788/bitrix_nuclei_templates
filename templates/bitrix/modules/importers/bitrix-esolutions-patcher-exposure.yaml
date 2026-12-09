@@ -1,0 +1,58 @@
+id: bitrix-esolutions-patcher-exposure
+
+info:
+  name: Bitrix eSolutions Security Patcher - Exposure
+  author: bitrix-nuclei-templates
+  severity: medium
+  description: |
+    Detects a leftover eSolutions/KDA security patcher (tmp_patcher911.php).
+    The patcher modifies module files and is intended to be removed after use.
+    If it remains in the web root, an attacker may be able to run it and change
+    or delete application files.
+  remediation: |
+    Remove tmp_patcher911.php and any patcher backup archives from the web root.
+  reference:
+    - https://pentestnotes.ru/notes/bitrix_excel_rce/
+    - https://esolutions.su/bezopastnost-saytov/
+  classification:
+    cwe-id: CWE-749
+  metadata:
+    max-request: 2
+    vendor: esolutions
+    product: esolutions
+  tags: bitrix,esol,kda,exposure,patcher,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/tmp_patcher911.php"
+      - "{{BaseURL}}/patcher911.php"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "unserialize"
+          - "patcher"
+          - "Патчер"
+          - "Сканировать"
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "Access denied"
+          - "Доступ запрещен"
+          - "USER_LOGIN"
+          - "Не найдено"
+          - "Not found"
+        condition: or
+        negative: true

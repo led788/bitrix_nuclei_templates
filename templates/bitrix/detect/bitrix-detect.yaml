@@ -1,0 +1,57 @@
+id: bitrix-detect
+
+info:
+  name: 1C-Bitrix - Detect
+  author: Chirag Mistry, bitrix-nuclei-templates
+  severity: info
+  description: |
+    1C-Bitrix (Bitrix Site Manager / Bitrix24) is detected by Bitrix-specific
+    headers, cookies, JavaScript paths and admin panel markers.
+  reference:
+    - https://www.1c-bitrix.ru/
+    - https://github.com/projectdiscovery/nuclei-templates
+  classification:
+    cpe: cpe:2.3:a:bitrix24:bitrix24:*:*:*:*:*:*:*:*
+  metadata:
+    verified: true
+    max-request: 3
+    vendor: bitrix
+    product: bitrix
+    shodan-query: 'http.html:"/bitrix/" || http.header:"X-Powered-CMS: Bitrix"'
+    fofa-query: body="/bitrix/"
+  tags: bitrix,detect,tech
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+      - "{{BaseURL}}/bitrix/admin/"
+      - "{{BaseURL}}/bitrix/js/main/core/core.js"
+
+    redirects: true
+    max-redirects: 3
+    stop-at-first-match: true
+
+    matchers-condition: or
+    matchers:
+      - type: dsl
+        name: bitrix
+        condition: or
+        dsl:
+          - 'contains(tolower(header), "x-powered-cms: bitrix")'
+          - 'contains(tolower(header), "bitrix_sm_")'
+          - 'contains(tolower(header), "x-bitrix-")'
+          - 'contains(tolower(body), "bitrix_sessid")'
+          - 'contains(tolower(body), "/bitrix/js/")'
+          - 'contains(tolower(body), "/bitrix/templates/")'
+          - 'contains(tolower(body), "/bitrix/components/")'
+          - 'contains(tolower(body), "bitrix site manager")'
+          - 'contains(tolower(body), "bx.bitrix24")'
+
+    extractors:
+      - type: regex
+        part: header
+        name: edition
+        group: 1
+        regex:
+          - '(?i)X-Powered-CMS:\s*Bitrix Site Manager\s*\(([^)]+)\)'

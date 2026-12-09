@@ -1,0 +1,68 @@
+id: bitrix-installer-exposure
+
+info:
+  name: 1C-Bitrix - bitrixsetup.php Installer Exposure
+  author: bitrix-nuclei-templates
+  severity: critical
+  description: |
+    The Bitrix installation script bitrixsetup.php is accessible. It allows
+    downloading and unpacking a Bitrix distribution and was affected by
+    BDU:2024-01501 (LFI/XSS in the installer error message). The installer must
+    be removed after installation.
+  impact: |
+    An attacker can reinstall or overwrite the site, read local files through
+    the vulnerable installer, and disrupt the existing installation.
+  remediation: |
+    Remove bitrixsetup.php from all web-accessible directories and restrict
+    access to temporary and backup directories.
+  reference:
+    - https://www.1c-bitrix.ru/vul/20326726
+    - https://bdu.fstec.ru/vul/2024-01501
+    - https://github.com/ErSilh0x/bitrixprobe
+  classification:
+    cwe-id: CWE-552
+    cvss-score: 3.0
+  metadata:
+    max-request: 5
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"bitrixsetup.php"
+  tags: bitrix,exposure,installer,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrixsetup.php"
+      - "{{BaseURL}}/bitrixsetup.php?lang=en"
+      - "{{BaseURL}}/bitrix/bitrixsetup.php"
+      - "{{BaseURL}}/bitrix/tmp/bitrixsetup.php"
+      - "{{BaseURL}}/upload/bitrixsetup.php"
+
+    redirects: true
+    max-redirects: 2
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "Start installation"
+          - "Выбор продукта"
+          - "Лицензионный ключ"
+          - "Loading Product"
+          - "bitrixsetup"
+          - "Распаковка дистрибутива"
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "USER_LOGIN"
+          - "AUTH_FORM"
+        condition: or
+        negative: true

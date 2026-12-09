@@ -1,0 +1,55 @@
+id: bitrix-show-include-exec-time-exposure
+
+info:
+  name: 1C-Bitrix - show_include_exec_time Debug Exposure
+  author: clevergod, bitrix-nuclei-templates
+  severity: medium
+  description: |
+    The Bitrix debug endpoint /bitrix/tools/show_include_exec_time.php is
+    accessible and returns page execution timing information. BDU:2025-06614
+    describes debug information disclosure in this endpoint.
+  impact: |
+    Debug output helps an attacker measure cache behavior, enumerate internal
+    paths and tune attacks against the site.
+  remediation: |
+    Disable the endpoint in production, restrict /bitrix/tools/ access, and
+    update Bitrix to the current version.
+  reference:
+    - https://www.1c-bitrix.ru/vul/
+    - https://bdu.fstec.ru/
+  classification:
+    cwe-id: CWE-200
+  metadata:
+    max-request: 1
+    vendor: bitrix
+    product: bitrix
+  tags: bitrix,debug,exposure,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/tools/show_include_exec_time.php"
+
+    redirects: false
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "Include Time"
+          - "execution time"
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "<!DOCTYPE"
+          - "<!doctype"
+          - "<html"
+        condition: or
+        negative: true

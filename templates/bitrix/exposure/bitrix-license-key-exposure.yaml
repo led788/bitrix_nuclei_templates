@@ -1,0 +1,59 @@
+id: bitrix-license-key-exposure
+
+info:
+  name: 1C-Bitrix - License Key File Disclosure
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    The Bitrix license key file /bitrix/license_key.php is served as source
+    code or a backup copy is accessible. A normal PHP handler executes this file
+    and returns an empty response, so a non-empty source response indicates a
+    misconfiguration.
+  impact: |
+    The license key can be used to access vendor services and identify the
+    installation. Combined with other leaks it helps an attacker profile the
+    target.
+  remediation: |
+    Restore the PHP handler for .php files, deny access to license_key.php
+    backups, and rotate the license key if it was exposed.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=3515
+  classification:
+    cwe-id: CWE-538
+  metadata:
+    max-request: 3
+    vendor: bitrix
+    product: bitrix
+  tags: bitrix,exposure,license,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/license_key.php"
+      - "{{BaseURL}}/bitrix/license_key.php.bak"
+      - "{{BaseURL}}/bitrix/license_key.php.old"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "<?"
+          - "$LICENSE_KEY"
+        condition: and
+
+      - type: word
+        part: body
+        words:
+          - "<!DOCTYPE"
+          - "<!doctype"
+          - "<html"
+        condition: or
+        negative: true

@@ -1,0 +1,48 @@
+id: bitrix-updater-log-exposure
+
+info:
+  name: 1C-Bitrix - Updater Log Disclosure
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    The Bitrix update system log /bitrix/modules/updater.log or
+    updater_partner.log is publicly accessible. It can contain license keys,
+    module versions, update errors and internal paths.
+  impact: |
+    The log helps an attacker fingerprint the installation and may expose
+    licensing and infrastructure information.
+  remediation: |
+    Deny access to /bitrix/modules/*.log at the web server level and remove old
+    log files from the web root.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=2795
+    - https://github.com/projectdiscovery/nuclei-templates
+  classification:
+    cwe-id: CWE-532
+  metadata:
+    max-request: 2
+    vendor: bitrix
+    product: bitrix
+    shodan-query: http.html:"bitrix"
+  tags: bitrix,exposure,logs,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/modules/updater.log"
+      - "{{BaseURL}}/bitrix/modules/updater_partner.log"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: dsl
+        condition: and
+        dsl:
+          - 'contains(tolower(body), "license_key") || contains(body, "CUpdateClient") || contains(body, "UPD_SUCCESS") || contains(body, "UPD_ERROR") || contains(body, "bitm_")'
+          - 'contains(tolower(header), "text/plain") || contains(tolower(header), "octet-stream")'

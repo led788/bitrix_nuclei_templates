@@ -1,0 +1,48 @@
+id: aspro-detect
+
+info:
+  name: Aspro Bitrix Solution - Detect
+  author: bitrix-nuclei-templates
+  severity: info
+  description: |
+    Detects Aspro ready-made solutions (Max, Next, Market, Optimus, Priority,
+    Allcorp, Lightshop, Metall, Digital, Landshaft, Kurort, Stroyka, Med and
+    others) by public template paths.
+  reference:
+    - https://aspro.ru/
+    - https://aspro.ru/news/vzlomy-saytov-aspro/
+    - https://www.1c-bitrix.ru/vul_dev/
+  metadata:
+    max-request: 1
+    vendor: aspro
+    product: aspro
+    shodan-query: html:"/bitrix/templates/aspro_"
+    fofa-query: body="/bitrix/templates/aspro_"
+  tags: aspro,bitrix,tech,detect
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+
+    redirects: true
+    max-redirects: 3
+
+    matchers-condition: and
+    matchers:
+      - type: regex
+        part: body
+        regex:
+          - '(?i)/(?:local|bitrix)/templates/aspro[_-][a-z0-9_]+/'
+
+      - type: dsl
+        dsl:
+          - 'contains(tolower(body), "bitrix") || contains(tolower(header), "x-powered-cms: bitrix") || contains(tolower(header), "bitrix_sm_")'
+
+    extractors:
+      - type: regex
+        part: body
+        name: aspro_template
+        group: 1
+        regex:
+          - '(?i)/(?:local|bitrix)/templates/(aspro[_-][a-z0-9_]+)/'

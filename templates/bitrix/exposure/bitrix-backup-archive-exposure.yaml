@@ -1,0 +1,56 @@
+id: bitrix-backup-archive-exposure
+
+info:
+  name: 1C-Bitrix - Backup Archive Exposure
+  author: bitrix-nuclei-templates
+  severity: critical
+  description: |
+    A Bitrix backup archive or SQL dump is publicly downloadable from a common
+    backup location. The file can contain the full site source code, database
+    dump and configuration secrets.
+  impact: |
+    Full source code and database disclosure. An attacker can extract customer
+    data, password hashes and configuration secrets.
+  remediation: |
+    Move backups outside the web root or deny access to them, delete old
+    archives, and rotate all secrets contained in the dump.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=2795
+  classification:
+    cwe-id: CWE-552
+  metadata:
+    max-request: 10
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"Index of /bitrix/backup"
+  tags: bitrix,exposure,backup,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/backup/backup.tar.gz"
+      - "{{BaseURL}}/bitrix/backup/site.tar.gz"
+      - "{{BaseURL}}/bitrix/backup/www.tar.gz"
+      - "{{BaseURL}}/bitrix/backup/bitrix.tar.gz"
+      - "{{BaseURL}}/bitrix/backup/dump.sql"
+      - "{{BaseURL}}/bitrix/backup/dump.sql.gz"
+      - "{{BaseURL}}/upload/backup.tar.gz"
+      - "{{BaseURL}}/upload/backup.zip"
+      - "{{BaseURL}}/backup.tar.gz"
+      - "{{BaseURL}}/backup.zip"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: dsl
+        condition: and
+        dsl:
+          - 'len(body) > 1000'
+          - 'contains(tolower(header), "application/gzip") || contains(tolower(header), "application/x-gzip") || contains(tolower(header), "application/zip") || contains(tolower(header), "application/octet-stream") || contains(tolower(header), "application/sql") || contains(tolower(header), "text/plain")'
+          - '!contains(tolower(body), "<!doctype") && !contains(tolower(body), "<html")'

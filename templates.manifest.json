@@ -1,0 +1,900 @@
+{
+  "count": 52,
+  "templates": [
+    {
+      "path": "templates/bitrix/cve/CVE-2023-1719.yaml",
+      "id": "CVE-2023-1719",
+      "name": "Bitrix Component - Cross-Site Scripting",
+      "severity": "critical",
+      "tags": [
+        "cve2023",
+        "cve",
+        "bitrix",
+        "xss",
+        "bitrix24",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/detect/aspro-detect.yaml",
+      "id": "aspro-detect",
+      "name": "Aspro Bitrix Solution - Detect",
+      "severity": "info",
+      "tags": [
+        "aspro",
+        "bitrix",
+        "tech",
+        "detect"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/detect/bitrix-detect.yaml",
+      "id": "bitrix-detect",
+      "name": "1C-Bitrix - Detect",
+      "severity": "info",
+      "tags": [
+        "bitrix",
+        "detect",
+        "tech"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/detect/bitrix-fpd.yaml",
+      "id": "bitrix-fpd",
+      "name": "Bitrix Path Disclosure",
+      "severity": "low",
+      "tags": [
+        "debug",
+        "bitrix",
+        "fpd",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/detect/bitrix-login.yaml",
+      "id": "bitrix-login",
+      "name": "Bitrix Login Panel",
+      "severity": "info",
+      "tags": [
+        "panel",
+        "bitrix",
+        "login",
+        "discovery"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/detect/bitrix-modules-detect.yaml",
+      "id": "bitrix-modules-detect",
+      "name": "1C-Bitrix - Core Module Detection",
+      "severity": "info",
+      "tags": [
+        "bitrix",
+        "tech",
+        "modules",
+        "detect"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/detect/bitrix-thirdparty-detect.yaml",
+      "id": "bitrix-thirdparty-detect",
+      "name": "Bitrix Third-Party Module - Detect",
+      "severity": "info",
+      "tags": [
+        "bitrix",
+        "tech",
+        "detect",
+        "thirdparty"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/detect/bitrix24-installer.yaml",
+      "id": "bitrix24-installer",
+      "name": "Bitrix24 Installation Exposure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "bitrix24",
+        "misconfig",
+        "install",
+        "exposure",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-backup-archive-exposure.yaml",
+      "id": "bitrix-backup-archive-exposure",
+      "name": "1C-Bitrix - Backup Archive Exposure",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "backup",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-composite-data-exposure.yaml",
+      "id": "bitrix-composite-data-exposure",
+      "name": "1C-Bitrix - Composite Data Exposure",
+      "severity": "medium",
+      "tags": [
+        "bitrix",
+        "composite",
+        "exposure",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-dbconn-exposure.yaml",
+      "id": "bitrix-dbconn-exposure",
+      "name": "1C-Bitrix - dbconn.php Source Disclosure",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "config",
+        "credentials",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-env-exposure.yaml",
+      "id": "bitrix-env-exposure",
+      "name": "1C-Bitrix - Environment File Exposure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "env",
+        "credentials",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-git-exposure.yaml",
+      "id": "bitrix-git-exposure",
+      "name": "1C-Bitrix - Git Repository Exposure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "git",
+        "source-code",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-installer-exposure.yaml",
+      "id": "bitrix-installer-exposure",
+      "name": "1C-Bitrix - bitrixsetup.php Installer Exposure",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "installer",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-license-key-exposure.yaml",
+      "id": "bitrix-license-key-exposure",
+      "name": "1C-Bitrix - License Key File Disclosure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "license",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-php-command-line-exposure.yaml",
+      "id": "bitrix-php-command-line-exposure",
+      "name": "1C-Bitrix - PHP Command Line Exposure",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "rce",
+        "admin",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-phpinfo-exposure.yaml",
+      "id": "bitrix-phpinfo-exposure",
+      "name": "1C-Bitrix - phpinfo Exposure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "phpinfo",
+        "debug",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-restore-exposure.yaml",
+      "id": "bitrix-restore-exposure",
+      "name": "1C-Bitrix - restore.php Backup Restore Exposure",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "backup",
+        "restore",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-settings-exposure.yaml",
+      "id": "bitrix-settings-exposure",
+      "name": "1C-Bitrix - .settings.php Source Disclosure",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "config",
+        "credentials",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-show-include-exec-time-exposure.yaml",
+      "id": "bitrix-show-include-exec-time-exposure",
+      "name": "1C-Bitrix - show_include_exec_time Debug Exposure",
+      "severity": "medium",
+      "tags": [
+        "bitrix",
+        "debug",
+        "exposure",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-updater-log-exposure.yaml",
+      "id": "bitrix-updater-log-exposure",
+      "name": "1C-Bitrix - Updater Log Disclosure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "logs",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/exposure/bitrix-writable-directory-listing.yaml",
+      "id": "bitrix-writable-directory-listing",
+      "name": "1C-Bitrix - Writable Directory Listing",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "exposure",
+        "listing",
+        "upload",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/modules/aspro/bitrix-aspro-compromise-ioc.yaml",
+      "id": "bitrix-aspro-compromise-ioc",
+      "name": "Aspro Bitrix Compromise - IOC Detection",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "aspro",
+        "ioc",
+        "compromise",
+        "malware",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/modules/aspro/bitrix-aspro-fixit-exposure.yaml",
+      "id": "bitrix-aspro-fixit-exposure",
+      "name": "Aspro fixit.php Security Patcher - Exposure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "aspro",
+        "exposure",
+        "patcher",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/modules/aspro/bitrix-aspro-unserialize-endpoints.yaml",
+      "id": "bitrix-aspro-unserialize-endpoints",
+      "name": "Aspro Bitrix Solution - Unserialize Endpoint Exposure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "aspro",
+        "unserialize",
+        "deserialization",
+        "exposure",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/modules/importers/bitrix-esol-kda-cron-endpoint-exposure.yaml",
+      "id": "bitrix-esol-kda-cron-endpoint-exposure",
+      "name": "Bitrix eSolutions / KDA / Mayak - Cron Settings Endpoint Exposure",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "esol",
+        "kda",
+        "mayak",
+        "rce",
+        "exposure",
+        "cron",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/modules/importers/bitrix-esolutions-patcher-exposure.yaml",
+      "id": "bitrix-esolutions-patcher-exposure",
+      "name": "Bitrix eSolutions Security Patcher - Exposure",
+      "severity": "medium",
+      "tags": [
+        "bitrix",
+        "esol",
+        "kda",
+        "exposure",
+        "patcher",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/modules/sotbit/bitrix-sotbit-patcher-exposure.yaml",
+      "id": "bitrix-sotbit-patcher-exposure",
+      "name": "Sotbit Bitrix Security Patcher - Exposure",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "sotbit",
+        "exposure",
+        "patcher",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/vuln/bitrix-landing-rce.yaml",
+      "id": "bitrix-landing-rce",
+      "name": "1C-Bitrix Landing Module - Known Vulnerable Build (BDU:2023-05857)",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "landing",
+        "rce",
+        "bdu",
+        "bdu2023",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/vuln/bitrix-mail-settings-idor.yaml",
+      "id": "bitrix-mail-settings-idor",
+      "name": "1C-Bitrix - Mail Sender Settings Unauthorized Access",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "bdu",
+        "bdu2026",
+        "idor",
+        "exposure",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/bitrix/vuln/bitrix-open-redirect.yaml",
+      "id": "bitrix-open-redirect",
+      "name": "1C-Bitrix - Open Redirect",
+      "severity": "medium",
+      "tags": [
+        "bitrix",
+        "redirect",
+        "vuln"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "safe"
+    },
+    {
+      "path": "templates/intrusive/CSRF-bitrix-csrf-vulnerabilities.yaml",
+      "id": "bitrix-csrf-vulnerabilities",
+      "name": "Bitrix CSRF (Cross-Site Request Forgery) Vulnerabilities",
+      "severity": "medium",
+      "tags": [
+        "bitrix",
+        "csrf",
+        "cross-site-request-forgery",
+        "intrusive"
+      ],
+      "methods": [
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/CVE-2020-13483.yaml",
+      "id": "CVE-2020-13483",
+      "name": "Bitrix24 <=20.0.0 - Cross-Site Scripting",
+      "severity": "medium",
+      "tags": [
+        "cve2020",
+        "cve",
+        "xss",
+        "bitrix",
+        "bitrix24",
+        "vkev",
+        "vuln",
+        "intrusive"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/CVE-2022-27228.yaml",
+      "id": "CVE-2022-27228",
+      "name": "Bitrix Site Manager - Remote Code Execution",
+      "severity": "critical",
+      "tags": [
+        "cve",
+        "cve2022",
+        "bitrix",
+        "file-upload",
+        "rce",
+        "intrusive",
+        "vkev",
+        "vuln"
+      ],
+      "methods": [
+        "RAW"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/DESER-bitrix-deserialization.yaml",
+      "id": "bitrix-deserialization",
+      "name": "Bitrix Deserialization Vulnerabilities",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "deserialization",
+        "object-injection",
+        "php",
+        "intrusive"
+      ],
+      "methods": [
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/LFI-bitrix-path-traversal.yaml",
+      "id": "bitrix-path-traversal",
+      "name": "Bitrix Path Traversal Vulnerabilities",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "path-traversal",
+        "directory-traversal",
+        "lfi",
+        "intrusive"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/MULTI-bitrix-ultimate-checks.yaml",
+      "id": "bitrix-ultimate-checks",
+      "name": "Bitrix Ultimate Vulnerability Checks",
+      "severity": "medium",
+      "tags": [
+        "bitrix",
+        "xss",
+        "ssrf",
+        "lfd",
+        "rce",
+        "spoofing",
+        "object-injection",
+        "intrusive"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/MULTI-bitrix-vulns-core.yaml",
+      "id": "bitrix-vulns-core",
+      "name": "Bitrix Core Vulnerability Checks (XSS, Redirects, SSRF, LFD, Infoleak)",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "xss",
+        "ssrf",
+        "spoofing",
+        "redirect",
+        "infoleak",
+        "intrusive"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/RCE-bitrix-rce-vulnerabilities.yaml",
+      "id": "bitrix-rce-vulnerabilities",
+      "name": "Bitrix Remote Code Execution Vulnerabilities",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "rce",
+        "code-execution",
+        "critical",
+        "intrusive"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/SQLI-bitrix-sql-injection.yaml",
+      "id": "bitrix-sql-injection",
+      "name": "Bitrix SQL Injection Vulnerabilities",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "sqli",
+        "sql-injection",
+        "database",
+        "intrusive"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/SSRF-bitrix-html-editor-ssrf.yaml",
+      "id": "bitrix-html-editor-ssrf",
+      "name": "Bitrix SSRF via html_editor_action.php",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "ssrf",
+        "intrusive"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/SSRF-bitrix-ssrf-advanced.yaml",
+      "id": "bitrix-ssrf-advanced",
+      "name": "Bitrix Advanced SSRF (Server-Side Request Forgery) Vulnerabilities",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "ssrf",
+        "server-side-request-forgery",
+        "network",
+        "intrusive"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/SSRF-bitrix-urlpreview-ssrf.yaml",
+      "id": "bitrix-urlpreview-ssrf",
+      "name": "Bitrix SSRF via main.urlpreview.php",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "ssrf",
+        "intrusive"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/UPLOAD-2025-06613-bitrix-html-editor-action.yaml",
+      "id": "bitrix-2025-06613-html-editor-action",
+      "name": "Bitrix HTML Editor Potential RCE",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "rce",
+        "upload",
+        "intrusive"
+      ],
+      "methods": [
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/UPLOAD-bitrix-cve-2022-27228.yaml",
+      "id": "bitrix-cve-2022-27228-upload",
+      "name": "Bitrix Vote Module Arbitrary File Upload (CVE-2022-27228)",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "fileupload",
+        "rce",
+        "cve",
+        "cve2022",
+        "intrusive"
+      ],
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/UPLOAD-bitrix-upload-vulnerabilities.yaml",
+      "id": "bitrix-upload-vulnerabilities",
+      "name": "Bitrix File Upload Vulnerabilities",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "file-upload",
+        "upload",
+        "rce",
+        "critical",
+        "intrusive"
+      ],
+      "methods": [
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/UPLOAD-bitrix-vm-restore-upload.yaml",
+      "id": "bitrix-vm-restore-upload",
+      "name": "Bitrix VM restore.php Arbitrary File Upload (VMBitrix ≤ v7.5.5)",
+      "severity": "critical",
+      "tags": [
+        "bitrix",
+        "vmbitrix",
+        "restore",
+        "upload",
+        "fileupload",
+        "cve2022",
+        "intrusive"
+      ],
+      "methods": [
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/XSS-bitrix-map-google-xss.yaml",
+      "id": "bitrix-map-google-xss",
+      "name": "Bitrix XSS in map.google.view",
+      "severity": "medium",
+      "tags": [
+        "bitrix",
+        "xss",
+        "intrusive"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/XXE-bitrix-xxe-vulnerabilities.yaml",
+      "id": "bitrix-xxe-vulnerabilities",
+      "name": "Bitrix XXE (XML External Entity) Vulnerabilities",
+      "severity": "high",
+      "tags": [
+        "bitrix",
+        "xxe",
+        "xml",
+        "external-entity",
+        "intrusive"
+      ],
+      "methods": [
+        "POST"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/bitrix_content_spoofing_ajax.yaml",
+      "id": "bitrix_content_spoofing_ajax",
+      "name": "Bitrix24 <=20.0.0 - ajax.php content spoofing",
+      "severity": "medium",
+      "tags": [
+        "cve",
+        "cve2023",
+        "xss",
+        "bitrix",
+        "spoofing",
+        "intrusive"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/bitrix_content_spoofing_imagepg.yaml",
+      "id": "bitrix_content_spoofing_imagepg",
+      "name": "Bitrix24 <=20.0.0 - imagepg.php content spoofing",
+      "severity": "medium",
+      "tags": [
+        "cve",
+        "cve2023",
+        "xss",
+        "bitrix",
+        "spoofing",
+        "intrusive"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "intrusive"
+    },
+    {
+      "path": "templates/intrusive/bitrix_recalc_xss_galleries.yaml",
+      "id": "bitrix_recalc_xss_galleries",
+      "name": "Bitrix24 <=20.0.0 - XSS on endpoint galleries_recalc.php",
+      "severity": "medium",
+      "tags": [
+        "cve",
+        "cve2023",
+        "xss",
+        "bitrix",
+        "intrusive"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "kind": "intrusive"
+    }
+  ]
+}

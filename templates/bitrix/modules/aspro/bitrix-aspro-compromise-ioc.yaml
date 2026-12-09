@@ -1,0 +1,65 @@
+id: bitrix-aspro-compromise-ioc
+
+info:
+  name: Aspro Bitrix Compromise - IOC Detection
+  author: bitrix-nuclei-templates
+  severity: critical
+  description: |
+    Detects file artifacts associated with the 2024-2025 exploitation of the
+    Aspro unserialize vulnerability. Attackers used /ajax/error_log_logic.php
+    to write payloads into /ajax/js_error.txt and then loaded the payload from
+    the site. A positive match is a strong indicator of compromise and requires
+    incident response, not just an update.
+  impact: |
+    A compromised site may contain backdoors, miners, spam relays, redirects
+    and stolen customer data.
+  remediation: |
+    Isolate the host, preserve logs and file hashes, remove the identified
+    artifacts, rotate all Bitrix, hosting, FTP and database credentials, update
+    Bitrix and Aspro, and scan the whole file system for web shells and modified
+    files.
+  reference:
+    - https://aspro.ru/news/vzlomy-saytov-aspro/
+    - https://hoster.by/clients/news/18248
+    - https://www.sng-it.ru/poisk-i-udalenie-virusov/uyazvimosti-shablonov-aspro.html
+  classification:
+    cwe-id: CWE-506
+  metadata:
+    max-request: 2
+    vendor: aspro
+    product: aspro
+  tags: bitrix,aspro,ioc,compromise,malware,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/ajax/js_error.txt"
+      - "{{BaseURL}}/ajax/js_error.php"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "file_put_contents"
+          - "base64_decode"
+          - "error_log"
+          - "js_error"
+          - "eval("
+        condition: or
+
+      - type: word
+        part: body
+        words:
+          - "<!DOCTYPE"
+          - "<!doctype"
+          - "<html"
+        condition: or
+        negative: true

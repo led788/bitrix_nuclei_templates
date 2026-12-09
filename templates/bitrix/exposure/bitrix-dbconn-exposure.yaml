@@ -1,0 +1,61 @@
+id: bitrix-dbconn-exposure
+
+info:
+  name: 1C-Bitrix - dbconn.php Source Disclosure
+  author: bitrix-nuclei-templates
+  severity: critical
+  description: |
+    The legacy Bitrix database connection file
+    /bitrix/php_interface/dbconn.php or one of its backup copies is served as
+    source code, exposing database credentials.
+  impact: |
+    An attacker can use the exposed database credentials to access or modify
+    site data.
+  remediation: |
+    Deny access to dbconn.php backups, remove them from the web root, and rotate
+    the database password if the file was exposed.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=2795
+  classification:
+    cwe-id: CWE-538
+  metadata:
+    max-request: 5
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"/bitrix/"
+  tags: bitrix,exposure,config,credentials,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/php_interface/dbconn.php"
+      - "{{BaseURL}}/bitrix/php_interface/dbconn.php.bak"
+      - "{{BaseURL}}/bitrix/php_interface/dbconn.php.old"
+      - "{{BaseURL}}/bitrix/php_interface/dbconn.php~"
+      - "{{BaseURL}}/bitrix/php_interface/dbconn.bak"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "<?php"
+          - "$DBHost"
+          - "$DBLogin"
+        condition: and
+
+      - type: word
+        part: body
+        words:
+          - "<!DOCTYPE"
+          - "<!doctype"
+          - "<html"
+        condition: or
+        negative: true

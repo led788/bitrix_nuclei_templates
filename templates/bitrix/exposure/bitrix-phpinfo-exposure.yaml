@@ -1,0 +1,55 @@
+id: bitrix-phpinfo-exposure
+
+info:
+  name: 1C-Bitrix - phpinfo Exposure
+  author: bitrix-nuclei-templates
+  severity: high
+  description: |
+    A phpinfo() page is accessible in the Bitrix administrative or public
+    directory without authentication. It discloses PHP configuration, loaded
+    modules, environment variables and absolute paths.
+  impact: |
+    The page helps an attacker fingerprint the server and may expose secrets
+    passed through environment variables.
+  remediation: |
+    Remove phpinfo scripts, restrict /bitrix/admin/ by IP address or VPN, and
+    rotate any secrets visible in the output.
+  reference:
+    - https://www.cyberok.ru/docs/CyberOK-bitrix_web_1.1.pdf
+  classification:
+    cwe-id: CWE-200
+  metadata:
+    max-request: 2
+    vendor: bitrix
+    product: bitrix
+  tags: bitrix,exposure,phpinfo,debug,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/admin/phpinfo.php"
+      - "{{BaseURL}}/bitrix/phpinfo.php"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "PHP Version"
+          - "PHP License"
+        condition: and
+
+      - type: word
+        part: body
+        words:
+          - "USER_LOGIN"
+          - "AUTH_FORM"
+        condition: or
+        negative: true

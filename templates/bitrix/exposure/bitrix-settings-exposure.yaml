@@ -1,0 +1,69 @@
+id: bitrix-settings-exposure
+
+info:
+  name: 1C-Bitrix - .settings.php Source Disclosure
+  author: bitrix-nuclei-templates
+  severity: critical
+  description: |
+    The Bitrix core configuration file /bitrix/.settings.php or one of its
+    backup copies is served as source code. The file contains database
+    credentials, the crypto key and session settings.
+  impact: |
+    Direct access to database credentials and the Bitrix crypto key allows an
+    attacker to read or modify site data and forge signed values.
+  remediation: |
+    Deny access to .settings.php and backup files at the web server level,
+    rotate database and crypto keys if the file was exposed, and remove backup
+    copies from the web root.
+  reference:
+    - https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=43&LESSON_ID=2795
+    - https://www.1c-bitrix.ru/vul_dev/
+  classification:
+    cwe-id: CWE-538
+  metadata:
+    max-request: 5
+    vendor: bitrix
+    product: bitrix
+    shodan-query: html:"/bitrix/"
+  tags: bitrix,exposure,config,credentials,vuln
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/bitrix/.settings.php"
+      - "{{BaseURL}}/bitrix/.settings.php.bak"
+      - "{{BaseURL}}/bitrix/.settings.php.old"
+      - "{{BaseURL}}/bitrix/.settings.php~"
+      - "{{BaseURL}}/bitrix/settings.php.bak"
+
+    redirects: false
+    stop-at-first-match: true
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "<?php"
+          - "connections"
+        condition: and
+
+      - type: word
+        part: body
+        words:
+          - "host"
+          - "database"
+        condition: and
+
+      - type: word
+        part: body
+        words:
+          - "<!DOCTYPE"
+          - "<!doctype"
+          - "<html"
+        condition: or
+        negative: true
